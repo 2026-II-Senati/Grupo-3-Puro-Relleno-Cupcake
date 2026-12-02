@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
+import { lazy, Suspense } from 'react';
 import { Pedidos } from './pages/Pedidos';
 import { Agenda } from './pages/Agenda';
 import { Pagos } from './pages/Pagos';
@@ -29,10 +30,16 @@ import ProductAdminPage from './pages/ProductAdminPage';
 
 import type { ReactNode } from 'react';
 
+const PrediccionDemanda = lazy(() =>
+    import('./pages/PrediccionDemanda').then(modulo => ({
+        default: modulo.PrediccionDemanda
+    }))
+);
+
 function OnlyRoles({
-                       allowed,
-                       children,
-                   }: {
+    allowed,
+    children,
+}: {
     allowed: readonly string[];
     children: ReactNode;
 }) {
@@ -94,6 +101,25 @@ function AppLayout() {
                     <Route
                         path="/dashboard"
                         element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/prediccion-demanda"
+                        element={
+                            <Suspense
+                                fallback={
+                                    <div style={{
+                                        padding: '40px',
+                                        textAlign: 'center',
+                                        color: '#7c2d4d'
+                                    }}>
+                                        Cargando módulo de Machine Learning...
+                                    </div>
+                                }
+                            >
+                                <PrediccionDemanda />
+                            </Suspense>
+                        }
                     />
 
                     <Route

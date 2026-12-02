@@ -1,0 +1,219 @@
+.prc-ml-page {
+    min-height: 100vh;
+    padding: 36px 20px;
+    background: #fff9fb;
+    color: #333333;
+}
+
+.prc-ml-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.prc-ml-header {
+    background: #7c2d4d;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.prc-ml-header small {
+    color: #ffe0ec;
+    font-weight: 600;
+}
+
+.prc-ml-header h1 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+.prc-ml-header p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.prc-ml-panel {
+    background: #ffffff;
+    border: 1px solid #ead2dc;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.prc-ml-panel h2 {
+    color: #7c2d4d;
+    margin: 0 0 16px;
+    font-size: 22px;
+}
+
+.prc-ml-button {
+    background: #7c2d4d;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.prc-ml-button:hover {
+    background: #963c61;
+}
+
+.prc-ml-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.prc-ml-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.prc-ml-stat {
+    background: #ffffff;
+    border: 1px solid #ead2dc;
+    border-top: 4px solid #c78ca3;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.prc-ml-stat span {
+    display: block;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.prc-ml-stat strong {
+    display: block;
+    color: #7c2d4d;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.prc-ml-stat .prc-ml-model {
+    font-size: 20px;
+}
+
+.prc-ml-chart-row {
+    margin: 18px 0;
+}
+
+.prc-ml-chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.prc-ml-track {
+    height: 16px;
+    background: #f7e5ed;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.prc-ml-bar {
+    height: 100%;
+    background: #7c2d4d;
+    border-radius: 6px;
+}
+
+.prc-ml-panel select {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    margin: 10px 0 20px;
+    border: 1px solid #d8b6c5;
+    border-radius: 8px;
+    background: #ffffff;
+    font: inherit;
+    color: #333333;
+}
+
+.prc-ml-table-wrap {
+    overflow-x: auto;
+}
+
+.prc-ml-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.prc-ml-table th {
+    background: #7c2d4d;
+    color: #ffffff;
+    text-align: left;
+    padding: 14px;
+}
+
+.prc-ml-table td {
+    padding: 14px;
+    border-bottom: 1px solid #ead2dc;
+}
+
+.prc-ml-table tbody tr:nth-child(even) {
+    background: #fff9fb;
+}
+
+.prc-ml-error {
+    color: #b91c1c;
+    margin-top: 16px;
+}
+
+/* Gráficos interactivos de Machine Learning */
+
+.prc-ml-chart-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.prc-ml-chart-bar {
+    width: 100%;
+    min-width: 620px;
+}
+
+.prc-ml-panel .recharts-wrapper {
+    font-family: inherit;
+}
+
+.prc-ml-panel .recharts-tooltip-wrapper {
+    font-size: 13px;
+}
+
+.prc-ml-resultados {
+    background: #fff9fb;
+    border: 1px solid #ead2dc;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 16px 0;
+}
+
+.prc-ml-resultados strong {
+    color: #7c2d4d;
+}
+
+.prc-ml-exportar {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 20px;
+}
+
+@media (max-width: 600px) {
+    .prc-ml-exportar .prc-ml-button {
+        width: 100%;
+    }
+}

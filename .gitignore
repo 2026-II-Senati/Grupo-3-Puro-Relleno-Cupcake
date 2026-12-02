@@ -10,3 +10,10 @@
 node_modules/
 dist/
 *.log
+
+# Entorno virtual y archivos temporales de Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/

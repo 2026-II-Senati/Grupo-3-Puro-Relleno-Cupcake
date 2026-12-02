@@ -416,6 +416,189 @@ Este README describe un **entorno local de desarrollo**. Nunca subir credenciale
 
 Antes de desplegar el sistema públicamente habrá que definir migraciones de base de datos, gestión segura de sesiones, configuración de infraestructura, copias de seguridad y pruebas adicionales. Las credenciales y los ejemplos de este documento no deben usarse como cuentas de producción.
 
+## 17. Integración de Machine Learning
+
+El sistema incorpora un módulo de predicción de demanda
+mensual mediante un modelo de aprendizaje supervisado
+de regresión, entrenado en Google Colab.
+
+### 17.1. Tecnologías utilizadas
+
+- Python 3.13.2.
+- FastAPI y Uvicorn.
+- Scikit-learn 1.8.0.
+- Random Forest Regressor.
+- Pandas, NumPy, Openpyxl y Joblib.
+- Recharts para gráficos interactivos en React.
+
+### 17.2. Arquitectura de integración
+
+React → Node.js/Express → FastAPI → Modelo Random Forest.
+
+El backend Node.js protege las consultas mediante JWT
+y transmite las solicitudes al microservicio Python.
+
+PostgreSQL continúa almacenando la información comercial.
+El historial sintético de Machine Learning permanece
+separado de la base de datos.
+
+### 17.3. Estructura del microservicio
+
+    machine-learning/
+    ├── data/
+    │   └── DATASET-CUPCAKE.xlsx
+    ├── models/
+    │   └── modelo_cupcake_entrenado.joblib
+    ├── main.py
+    └── requirements.txt
+
+El dataset contiene 12 000 registros sintéticos,
+21 productos y 35 columnas.
+
+La variable objetivo es unidades_vendidas_mes,
+obtenida mediante la agrupación de cantidades por
+producto y mes de entrega.
+
+El modelo utiliza 12 variables de entrada y se
+encuentra previamente entrenado. No es necesario
+volver a entrenarlo para ejecutar las predicciones.
+
+### 17.4. Instalación del entorno Python
+
+Desde la raíz del proyecto, ejecutar en PowerShell:
+
+```powershell
+cd machine-learning
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+Este procedimiento se realiza al configurar el
+proyecto por primera vez.
+
+### 17.5. Ejecutar el microservicio
+
+Desde machine-learning, con el entorno virtual activo:
+
+```powershell
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Direcciones disponibles:
+
+- API: http://127.0.0.1:8000
+- Swagger: http://127.0.0.1:8000/docs
+- Estado: http://127.0.0.1:8000/health
+
+### 17.6. Endpoints de Machine Learning
+
+| Método | Endpoint | Descripción |
+| --- | --- | --- |
+| GET | /health | Estado del microservicio |
+| GET | /modelo | Información del modelo |
+| GET | /prediccion | Pronóstico mensual |
+| GET | /prediccion?periodo=2026-12 | Pronóstico del periodo seleccionado |
+
+El backend Node.js proporciona la ruta protegida:
+
+    GET /api/v1/ml/prediccion
+
+Esta ruta requiere un token JWT válido y el permiso
+orders:read.
+
+### 17.7. Ejecutar el sistema completo
+
+Configurar PostgreSQL siguiendo las secciones
+anteriores de este documento.
+
+Mantener tres terminales activas:
+
+Terminal 1 - Backend:
+
+```powershell
+cd backend
+npm run dev
+```
+
+Terminal 2 - Frontend:
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Terminal 3 - Machine Learning:
+
+```powershell
+cd machine-learning
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Los comandos cd parten de la raíz del proyecto.
+
+Ingresar a:
+
+http://127.0.0.1:5173/login
+
+Iniciar sesión y seleccionar Predicción de demanda
+en el menú principal.
+
+### 17.8. Funcionalidades del módulo
+
+- Predicción mensual de demanda por producto.
+- Selección del mes y año del pronóstico.
+- Predicciones directas y recursivas.
+- Gráfico de productos con mayor demanda.
+- Distribución de demanda por categorías.
+- Filtros por categoría y producto.
+- Evolución histórica de la demanda.
+- Comparación de demanda observada y estimada.
+- Métricas dinámicas RMSE, MAE y R².
+- Exportación de predicciones a CSV.
+- Carga diferida del módulo de Machine Learning.
+
+### 17.9. Evaluación del modelo
+
+El modelo seleccionado fue Random Forest Regressor.
+
+Los resultados originales de Google Colab fueron:
+
+| Métrica | Resultado |
+| --- | --- |
+| RMSE | 19.926 |
+| MAE | 12.835 |
+| R² | 0.709 |
+
+El microservicio calcula nuevamente las métricas
+utilizando el modelo exportado y el historial
+sintético del periodo de prueba de 2026.
+
+### 17.10. Alcance y limitaciones
+
+El historial disponible comprende desde enero de 2021
+hasta octubre de 2026.
+
+El sistema permite generar pronósticos desde
+noviembre de 2026 hasta abril de 2027.
+
+Los pronósticos posteriores al primer mes utilizan
+predicciones anteriores como antecedentes, mediante
+un procedimiento recursivo.
+
+Las métricas del periodo de prueba no representan
+una validación de todos los pronósticos recursivos.
+
+Los datos son sintéticos y de uso académico.
+Para utilizar el modelo en decisiones comerciales
+reales será necesario validarlo con ventas verificadas.
+
+El entorno virtual .venv y las dependencias locales
+no deben incluirse en el repositorio ni en el ZIP
+de entrega.
+
 ---
 
 **Grupo 3 — Puro Relleno Cupcake**  

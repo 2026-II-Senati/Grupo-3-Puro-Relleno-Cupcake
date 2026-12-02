@@ -8,8 +8,8 @@ import {
 } from '../features/auth/AuthProvider';
 
 const navLinkStyle = ({
-                          isActive,
-                      }: {
+    isActive,
+}: {
     isActive: boolean;
 }) => ({
     textDecoration: 'none',
@@ -124,6 +124,13 @@ export const Navbar = () => {
                         </NavLink>
                     )}
 
+
+                    <NavLink
+                        to="/prediccion-demanda"
+                        style={navLinkStyle}
+                    >
+                        Predicción de demanda
+                    </NavLink>
                     {session && (
                         <span
                             style={{

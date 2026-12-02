@@ -21,6 +21,8 @@ import authRouter from "./routes/auth.routes";
 
 import paymentsRouter from "./routes/payments.routes";
 
+import machineLearningRouter from "./routes/machineLearning.routes";
+
 const app: Express = express();
 
 app.use(express.json({
@@ -40,6 +42,8 @@ app.use("/api/v1/orders", ordersRouter);
 app.use("/api/v1/orders", paymentsRouter);
 
 app.use("/api/v1/auth", authRouter);
+
+app.use("/api/v1/ml", machineLearningRouter);
 
 app.use("/api", notFoundHandler);
 
